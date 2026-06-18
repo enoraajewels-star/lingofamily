@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LingoFamily">
+<meta name="theme-color" content="#0d0d1a">
+<title>LingoFamily 🌏</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Noto+Sans+SC&family=Noto+Sans+JP&family=Noto+Sans+KR&family=Noto+Sans+Arabic&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:'Nunito',sans-serif;background:#0d0d1a;color:#fff;overflow:hidden;display:flex;flex-direction:column}
+::-webkit-scrollbar{display:none}
+
+/* SPLASH */
+#splash{position:fixed;inset:0;z-index:99;background:linear-gradient(135deg,#0d0d1a,#1a0533,#0a1a3a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;transition:opacity .4s}
+#splash h1{font-size:2.8rem;font-weight:900;background:linear-gradient(135deg,#FFD700,#FF85A1,#00C9A7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+#splash p{color:#aaa;font-size:.9rem;text-align:center}
+.pbtn{padding:18px 22px;border-radius:20px;border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);cursor:pointer;text-align:center;min-width:120px;transition:all .2s;color:#fff}
+.pbtn:hover,.pbtn:active{transform:translateY(-3px);border-color:rgba(255,255,255,.5)}
+.pbtn .pav{font-size:2.5rem;display:block;margin-bottom:6px}
+.pbtn .pn{font-weight:800;font-size:.95rem}
+.pbtn .ps{font-size:.72rem;color:#aaa;margin-top:2px}
+.prow{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+
+/* HEADER */
+#hdr{flex-shrink:0;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:rgba(13,13,26,.97);border-bottom:1px solid rgba(255,255,255,.07)}
+#hdr .htitle{font-weight:900;font-size:1.05rem;background:linear-gradient(90deg,#FFD700,#FF85A1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.avpill{display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:50px;cursor:pointer;font-weight:800;font-size:.82rem;border:none;color:#fff}
+.xppill{background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.3);border-radius:50px;padding:5px 12px;font-size:.82rem;font-weight:800;color:#FFD700}
+
+/* MAIN */
+#main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.scr{display:none;padding-bottom:72px}
+.scr.on{display:block}
+
+/* BOTTOM NAV */
+#bnav{flex-shrink:0;height:58px;display:flex;background:rgba(13,13,26,.97);border-top:1px solid rgba(255,255,255,.07)}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;border:none;background:none;color:#666;transition:color .2s;padding:6px 0}
+.ni .ico{font-size:1.3rem}
+.ni .lbl{font-size:.58rem;font-weight:800;letter-spacing:.3px}
+.ni.on{color:#FFD700}
+
+/* HOME */
+.hero{padding:18px 14px 12px;background:linear-gradient(160deg,#1a0533,#0a1a3a)}
+.greet{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.greet .gav{font-size:2rem}
+.greet h2{font-size:1.2rem;font-weight:900}
+.greet p{font-size:.78rem;color:#aaa;margin-top:2px}
+.streak{background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.25);border-radius:14px;padding:11px 14px;display:flex;align-items:center;gap:10px}
+.streak .sf{font-size:1.8rem}
+.streak .st{font-weight:800;font-size:1rem;color:#FFD700}
+.streak .ss{font-size:.72rem;color:#aaa;margin-top:1px}
+.shdr{display:flex;align-items:center;justify-content:space-between;padding:0 14px;margin:14px 0 8px}
+.shdr h3{font-size:.72rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;opacity:.45}
+.shdr a{font-size:.75rem;color:#00C9A7;font-weight:700;cursor:pointer}
+.lscroll{display:flex;gap:10px;padding:0 14px 4px;overflow-x:auto}
+.lhcard{flex-shrink:0;width:125px;border-radius:16px;padding:14px 11px;cursor:pointer;transition:transform .2s;position:relative;overflow:hidden}
+.lhcard:hover,.lhcard:active{transform:translateY(-4px)}
+.lhcard .lf{font-size:1.9rem;display:block;margin-bottom:5px}
+.lhcard .ln{font-weight:800;font-size:.88rem;color:#fff}
+.lhcard .lp{font-size:.68rem;color:rgba(255,255,255,.55);margin-top:2px}
+.lhcard .lbadge{position:absolute;top:7px;right:7px;background:rgba(255,255,255,.2);border-radius:50px;padding:2px 6px;font-size:.6rem;font-weight:800}
+.dcard{margin:0 14px;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#1a0533,#0a1a3a);border:1px solid rgba(255,255,255,.1);padding:16px}
+.dcard .dt{font-size:.65rem;font-weight:800;letter-spacing:2px;opacity:.45;margin-bottom:6px;text-transform:uppercase}
+.dcard .dw{font-size:2.6rem;font-weight:900;margin:4px 0 2px}
+.dcard .dr{font-size:.95rem;font-weight:800;opacity:.65;margin-bottom:3px}
+.dcard .de{font-size:.82rem;color:#ddd}
+.dcard .dh{font-size:.8rem;color:#00C9A7;font-weight:700;margin-top:3px}
+.install-btn{width:calc(100% - 28px);margin:12px 14px 0;padding:11px;border-radius:13px;border:1.5px solid rgba(255,215,0,.35);background:rgba(255,215,0,.07);color:#FFD700;font-family:Nunito,sans-serif;font-weight:800;font-size:.82rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}
+
+/* LEARN */
+.ltabs{display:flex;gap:7px;padding:12px 14px 8px;overflow-x:auto;position:sticky;top:0;background:#0d0d1a;z-index:9;border-bottom:1px solid rgba(255,255,255,.06)}
+.ltab{flex-shrink:0;padding:7px 13px;border-radius:50px;border:1.5px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);cursor:pointer;font-weight:800;font-size:.78rem;color:#bbb;transition:all .2s;font-family:Nunito,sans-serif}
+.ltab.on{color:#fff;border-color:transparent}
+.catsrow{display:flex;gap:7px;padding:10px 14px;overflow-x:auto}
+.cpill{flex-shrink:0;padding:6px 13px;border-radius:50px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.09);font-size:.75rem;font-weight:800;cursor:pointer;color:#ccc;transition:all .2s;white-space:nowrap;font-family:Nunito,sans-serif}
+.cpill.on{background:#FFD700;color:#1a1a2e;border-color:#FFD700}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:11px;padding:4px 14px 16px}
+.wcard{background:#fff;border-radius:16px;padding:14px 10px 12px;text-align:center;cursor:pointer;color:#111;box-shadow:0 4px 16px rgba(0,0,0,.25);position:relative;overflow:hidden;transition:transform .2s}
+.wcard:hover,.wcard:active{transform:translateY(-4px)}
+.wcard .we{font-size:2.3rem;display:block;margin-bottom:5px}
+.wcard .wc{font-size:1.65rem;font-weight:700;line-height:1.1;margin-bottom:3px}
+.wcard .wr{font-size:.68rem;font-weight:800;color:#666;margin-bottom:2px;letter-spacing:.3px}
+.wcard .wen{font-size:.82rem;font-weight:700;color:#222}
+.wcard .whi{font-size:.72rem;color:#888;margin-top:1px}
+.wcard .ftip{margin-top:7px;background:#fffbea;border-radius:8px;padding:6px 8px;font-size:.68rem;color:#997700;text-align:left;line-height:1.4;display:none}
+.wcard:hover .ftip,.wcard:active .ftip{display:block}
+.sndbtn{margin-top:9px;padding:5px 14px;border-radius:50px;font-size:.72rem;font-weight:800;border:none;cursor:pointer;font-family:Nunito,sans-serif;color:#fff;transition:opacity .15s}
+.sndbtn:hover{opacity:.85}
+.sndbtn:active{opacity:.7;transform:scale(.96)}
+
+/* QUIZ */
+.qwrap{max-width:460px;margin:0 auto;padding:14px}
+.qmrow{display:flex;gap:7px;margin-bottom:14px;flex-wrap:wrap}
+.qmbtn{flex:1;min-width:90px;padding:9px 6px;border-radius:11px;border:1.5px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#bbb;font-family:Nunito,sans-serif;font-weight:700;font-size:.75rem;cursor:pointer;transition:all .2s}
+.qmbtn.on{background:#00C9A7;color:#fff;border-color:#00C9A7}
+.qscore{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.07);border-radius:12px;padding:9px 14px;margin-bottom:12px;font-weight:700;font-size:.85rem}
+.pbar{height:7px;background:rgba(255,255,255,.1);border-radius:50px;overflow:hidden;margin-bottom:14px}
+.pfill{height:100%;border-radius:50px;background:linear-gradient(90deg,#00C9A7,#FFD700);transition:width .4s ease;width:0%}
+.qcard{background:#fff;border-radius:22px;padding:26px 18px 20px;text-align:center;color:#111;box-shadow:0 8px 36px rgba(0,0,0,.4)}
+.qcard .qe{font-size:3.2rem;display:block;margin-bottom:6px}
+.qcard .qch{font-size:3.8rem;font-weight:700;line-height:1;margin:4px 0}
+.qcard .qpr{font-size:.85rem;font-weight:700;color:#666;margin:8px 0 14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.opt{padding:12px 7px;border-radius:12px;border:2px solid #eee;background:#f8f8f8;font-family:Nunito,sans-serif;font-weight:700;font-size:.82rem;cursor:pointer;transition:all .15s;color:#222;line-height:1.3}
+.opt:hover{border-color:#bbb}
+.opt.ok{background:#d4f7e7;border-color:#00C9A7;color:#007a5e}
+.opt.no{background:#ffe0e0;border-color:#FF4757;color:#cc0011}
+.qnxt{margin-top:14px;padding:11px 30px;border-radius:50px;border:none;font-family:Nunito,sans-serif;font-weight:800;font-size:.92rem;cursor:pointer;background:linear-gradient(135deg,#00C9A7,#0066ff);color:#fff;display:none;transition:transform .15s}
+.qnxt:hover{transform:scale(1.04)}
+.rscreen{text-align:center;padding:30px 14px;display:none}
+.rscreen .rb{font-size:3.8rem;display:block;margin-bottom:10px}
+.rscreen h2{font-size:1.7rem;font-weight:900;margin-bottom:6px}
+.rscreen p{color:#aaa;margin-bottom:18px}
+
+/* PHRASES */
+.psect{padding:0 14px 12px}
+.pllbl{font-size:.65rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;opacity:.35;margin:14px 0 7px;padding:0 3px}
+.pcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px;margin-bottom:7px;display:flex;align-items:center;gap:10px;transition:background .2s}
+.pcard:hover,.pcard:active{background:rgba(255,255,255,.1)}
+.pcard .pe{font-size:1.7rem;flex-shrink:0}
+.pcard .pd{flex:1;min-width:0}
+.pcard .pc{font-size:1.2rem;font-weight:700;margin-bottom:1px}
+.pcard .pr{font-size:.72rem;color:#aaa}
+.pcard .pen{font-size:.8rem;font-weight:700;margin-top:2px}
+.pcard .phi{font-size:.72rem;color:#00C9A7;margin-top:1px}
+.pcard .pspk{background:rgba(255,255,255,.1);border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:.95rem;flex-shrink:0;transition:all .15s;color:#fff;font-family:Nunito,sans-serif}
+.pcard .pspk:hover,.pcard .pspk:active{background:rgba(255,255,255,.22);transform:scale(1.1)}
+
+/* FUNNY */
+.fhero{margin:14px;border-radius:18px;padding:18px;text-align:center;background:linear-gradient(135deg,#FFD700,#FF85A1);color:#111}
+.fhero h2{font-size:1.3rem;font-weight:900;margin-bottom:3px}
+.fhero p{font-size:.8rem;opacity:.7}
+.flrow{display:flex;gap:7px;padding:10px 14px 4px;overflow-x:auto;flex-wrap:wrap}
+.flbtn{padding:7px 14px;border-radius:50px;border:1.5px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#bbb;font-family:Nunito,sans-serif;font-weight:800;font-size:.78rem;cursor:pointer;transition:all .2s}
+.flbtn.on{background:#FF85A1;color:#fff;border-color:#FF85A1}
+.fcards{padding:0 14px 20px}
+.fcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px;margin-bottom:10px}
+.fcard .ft{display:flex;align-items:flex-start;gap:10px}
+.fcard .fe{font-size:1.9rem;flex-shrink:0}
+.fcard .fd{flex:1}
+.fcard .fc{font-size:1.4rem;font-weight:700;margin-bottom:2px}
+.fcard .fr{font-size:.72rem;color:#aaa;margin-bottom:3px}
+.fcard .fen{font-size:.85rem;font-weight:700}
+.fcard .ffunny{margin-top:9px;background:rgba(255,215,0,.1);border-left:3px solid #FFD700;border-radius:0 9px 9px 0;padding:7px 10px;font-size:.76rem;color:#FFD700;line-height:1.5}
+.fcard .fspk{margin-top:9px;padding:7px 16px;border-radius:50px;border:none;font-family:Nunito,sans-serif;font-weight:800;font-size:.76rem;cursor:pointer;color:#fff;transition:all .15s}
+.fcard .fspk:hover{opacity:.85}
+
+/* XP TOAST */
+#toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%) translateY(16px);background:linear-gradient(135deg,#FFD700,#ff9500);color:#111;padding:7px 18px;border-radius:50px;font-weight:800;font-size:.82rem;opacity:0;transition:all .3s;pointer-events:none;z-index:200;white-space:nowrap}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* INSTALL MODAL */
+#imodal{display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);align-items:flex-end;justify-content:center}
+#imodal.show{display:flex}
+.ibox{background:#1a1a2e;border-radius:22px 22px 0 0;width:100%;max-width:480px;padding:20px 18px 36px;border-top:1.5px solid rgba(255,255,255,.1);max-height:88vh;overflow-y:auto}
+.istep{background:rgba(255,255,255,.06);border-radius:12px;padding:11px;margin-bottom:8px;font-size:.82rem;line-height:2}
+
+@media(max-width:380px){
+  .wgrid{grid-template-columns:repeat(2,1fr);gap:8px;padding:4px 10px 12px}
+  .wcard .wc{font-size:1.35rem}
+  .wcard .we{font-size:1.9rem}
+}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div style="font-size:3rem">🌏</div>
+  <h1>LingoFamily</h1>
+  <p>6 Languages · Free · Works Offline<br>Chinese · Japanese · Korean · French · Spanish · Arabic</p>
+  <p style="font-size:.8rem;color:#555;margin-top:4px">Who is learning today?</p>
+  <div class="prow">
+    <button class="pbtn" onclick="go('papa')"><span class="pav">👨</span><div class="pn">Papa</div><div class="ps">Akash · Business</div></button>
+    <button class="pbtn" onclick="go('mummy')"><span class="pav">👩</span><div class="pn">Mummy</div><div class="ps">Shraddha · Teacher</div></button>
+    <button class="pbtn" onclick="go('kiddo')"><span class="pav">🧒</span><div class="pn">Kiddo</div><div class="ps">Fun mode!</div></button>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div id="hdr" style="display:none">
+  <button class="avpill" id="avpill" onclick="document.getElementById('splash').style.cssText='';document.getElementById('hdr').style.display='none';document.getElementById('main').style.display='none';document.getElementById('bnav').style.display='none'"></button>
+  <div class="htitle">LingoFamily</div>
+  <div class="xppill">⭐ <span id="xpn">0</span></div>
+</div>
+
+<!-- MAIN -->
+<div id="main" style="display:none">
+
+  <!-- HOME -->
+  <div id="sHome" class="scr on">
+    <div class="hero">
+      <div class="greet"><div class="gav" id="gav"></div><div><h2 id="greet"></h2><p id="gsub"></p></div></div>
+      <div class="streak"><div class="sf">🔥</div><div><div class="st">Day <span id="strk">1</span> Streak!</div><div class="ss">Keep learning every day!</div></div></div>
+    </div>
+    <button class="install-btn" onclick="showInstall()">📲 Add to Home Screen — Install as App</button>
+    <div class="shdr"><h3>🌍 Languages</h3><a onclick="nav('sLearn')">All →</a></div>
+    <div class="lscroll" id="lscroll"></div>
+    <div class="shdr" style="margin-top:16px"><h3>⭐ Word of the Day</h3></div>
+    <div class="dcard" id="dcard"></div>
+    <div style="margin:12px 14px;padding:12px 14px;background:rgba(255,215,0,.08);border:1px solid rgba(255,215,0,.18);border-radius:13px;font-size:.8rem;color:#FFD700;font-weight:700" id="joke"></div>
+  </div>
+
+  <!-- LEARN -->
+  <div id="sLearn" class="scr">
+    <div class="ltabs" id="ltabs"></div>
+    <div class="catsrow" id="catsrow"></div>
+    <div class="wgrid" id="wgrid"></div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="sQuiz" class="scr">
+    <div class="qwrap">
+      <div style="font-size:.72rem;font-weight:800;letter-spacing:2px;opacity:.35;text-transform:uppercase;margin-bottom:10px">🎯 Quiz Game</div>
+      <div class="qmrow" id="qmrow"></div>
+      <div class="qscore"><span>Score: <span id="qsc">0</span></span><span id="qstr">⭐⭐⭐</span><span>Q <span id="qn">1</span>/10</span></div>
+      <div class="pbar"><div class="pfill" id="pfill"></div></div>
+      <div id="qcardwrap">
+        <div class="qcard">
+          <span class="qe" id="qe"></span>
+          <div class="qch" id="qch"></div>
+          <div class="qpr" id="qpr"></div>
+          <div class="opts" id="opts"></div>
+          <button class="qnxt" id="qnxt" onclick="nextQ()">Next ➜</button>
+        </div>
+      </div>
+      <div class="rscreen" id="rscr">
+        <span class="rb" id="remoji"></span>
+        <h2 id="rtitle"></h2>
+        <p id="rsub"></p>
+        <button class="qnxt" style="display:inline-block" onclick="startQuiz()">Play Again 🔄</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHRASES -->
+  <div id="sPhrases" class="scr">
+    <div style="padding:14px 14px 6px"><div style="font-size:.72rem;font-weight:800;letter-spacing:2px;opacity:.35;text-transform:uppercase;margin-bottom:3px">📖 Phrasebook</div><div style="font-size:.8rem;color:#aaa">Tap 🔊 to hear</div></div>
+    <div id="phrasecon"></div>
+  </div>
+
+  <!-- FUNNY -->
+  <div id="sFunny" class="scr">
+    <div class="fhero"><div style="font-size:1.9rem;margin-bottom:6px">😂</div><h2>Funny Memory Mode!</h2><p>Jokes that make you never forget!</p></div>
+    <div class="flrow" id="flrow"></div>
+    <div class="fcards" id="fcards"></div>
+  </div>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<div id="bnav" style="display:none">
+  <button class="ni on" onclick="nav('sHome')"><span class="ico">🏠</span><span class="lbl">HOME</span></button>
+  <button class="ni" onclick="nav('sLearn')"><span class="ico">📚</span><span class="lbl">LEARN</span></button>
+  <button class="ni" onclick="nav('sQuiz')"><span class="ico">🎯</span><span class="lbl">QUIZ</span></button>
+  <button class="ni" onclick="nav('sPhrases')"><span class="ico">📖</span><span class="lbl">PHRASES</span></button>
+  <button class="ni" onclick="nav('sFunny')"><span class="ico">😂</span><span class="lbl">FUNNY</span></button>
+</div>
+
+<div id="toast">+10 XP! 🌟</div>
+
+<!-- INSTALL MODAL -->
+<div id="imodal">
+  <div class="ibox">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <div style="font-size:1rem;font-weight:900">📲 Add to Home Screen</div>
+      <button onclick="document.getElementById('imodal').className=''" style="background:rgba(255,255,255,.1);color:#fff;border:none;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:.9rem">✕</button>
+    </div>
+    <div style="font-size:.7rem;font-weight:800;letter-spacing:2px;opacity:.4;text-transform:uppercase;margin-bottom:8px">🤖 Android — Chrome Browser</div>
+    <div class="istep">1️⃣ Tap the <b style="color:#FFD700">⋮ three dots</b> menu (top-right of Chrome)<br>2️⃣ Tap <b style="color:#FFD700">"Add to Home screen"</b><br>3️⃣ Tap <b style="color:#FFD700">Add</b> — Done! 🎉</div>
+    <div style="font-size:.7rem;font-weight:800;letter-spacing:2px;opacity:.4;text-transform:uppercase;margin:12px 0 8px">🍎 iPhone — Safari Browser</div>
+    <div class="istep">1️⃣ Open this file in <b style="color:#FFD700">Safari</b> (not Chrome)<br>2️⃣ Tap the <b style="color:#FFD700">⬆️ Share</b> button at the bottom<br>3️⃣ Tap <b style="color:#FFD700">"Add to Home Screen"</b><br>4️⃣ Tap <b style="color:#FFD700">Add</b> — Done! 🎉</div>
+    <div style="margin-top:12px;background:rgba(0,201,167,.1);border:1px solid rgba(0,201,167,.3);border-radius:11px;padding:11px;font-size:.8rem;color:#00C9A7">
+      💡 Once installed it works <b>offline too</b> — no internet needed! Perfect for travel to China, Japan, or Dubai! ✈️
+    </div>
+    <div style="margin-top:10px;background:rgba(255,133,161,.1);border:1px solid rgba(255,133,161,.3);border-radius:11px;padding:11px;font-size:.8rem;color:#FF85A1">
+      🔊 <b>Sound not working?</b> Make sure your phone is NOT on silent mode. Also try Chrome browser for best results.
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════ DATA ══════════════════════
+const LANGS={
+  zh:{name:'Chinese',flag:'🇨🇳',color:'#FF6B35',font:'Noto Sans SC',voice:'zh-CN'},
+  ja:{name:'Japanese',flag:'🇯🇵',color:'#C62A88',font:'Noto Sans JP',voice:'ja-JP'},
+  ko:{name:'Korean',flag:'🇰🇷',color:'#0066CC',font:'Noto Sans KR',voice:'ko-KR'},
+  fr:{name:'French',flag:'🇫🇷',color:'#0055A4',font:'Nunito',voice:'fr-FR'},
+  es:{name:'Spanish',flag:'🇪🇸',color:'#AA151B',font:'Nunito',voice:'es-ES'},
+  ar:{name:'Arabic',flag:'🇦🇪',color:'#007A3D',font:'Noto Sans Arabic',voice:'ar-SA'},
+};
+const CAT={greetings:'👋 Greetings',numbers:'🔢 Numbers',food:'🍜 Food',family:'👨‍👩‍👦 Family',colors:'🎨 Colors',body:'🫁 Body',animals:'🐾 Animals',phrases:'💬 Phrases'};
+const D={
+  zh:{
+    greetings:[
+      {e:'👋',c:'你好',r:'Nǐ hǎo',en:'Hello',hi:'नमस्ते',f:'Say "knee how" — like your knee is bowing! 🦵'},
+      {e:'🙏',c:'谢谢',r:'Xièxiè',en:'Thank you',hi:'धन्यवाद',f:'Say it twice — "shay-shay"! Double thanks! 😄'},
+      {e:'😊',c:'对不起',r:'Duìbuqǐ',en:'Sorry',hi:'माफ करना',f:'"Dway-boo-chee" — sounds like a sneeze! Bless you... sorry! 🤧'},
+      {e:'👍',c:'好的',r:'Hǎo de',en:'OK / Good',hi:'ठीक है',f:'"How duh" — how duh-lightful! 😂'},
+      {e:'🌅',c:'早上好',r:'Zǎoshang hǎo',en:'Good morning',hi:'सुप्रभात',f:'"Zow-shung how" — sounds like a kung fu move at sunrise! 🥋'},
+      {e:'🌙',c:'晚安',r:'Wǎn ān',en:'Good night',hi:'शुभ रात्रि',f:'"Wahn ahn" — whisper softly like falling asleep already 😴'},
+      {e:'🎉',c:'再见',r:'Zàijiàn',en:'Goodbye',hi:'अलविदा',f:'"Zye-jen" — sounds like "try again"! See you tomorrow! 👋'},
+      {e:'❓',c:'什么',r:'Shénme',en:'What?',hi:'क्या?',f:'"Shun-muh" — say it with big confused eyes! 👀'},
+    ],
+    numbers:[
+      {e:'1️⃣',c:'一',r:'Yī',en:'One',hi:'एक',f:'Yee! Like cheering — Yee-haw! That\'s one! 🤠'},
+      {e:'2️⃣',c:'二',r:'Èr',en:'Two',hi:'दो',f:'"Er" like you forgot — er... two? 🤔'},
+      {e:'3️⃣',c:'三',r:'Sān',en:'Three',hi:'तीन',f:'"San" — samurai counting his swords! ⚔️'},
+      {e:'4️⃣',c:'四',r:'Sì',en:'Four',hi:'चार',f:'"Suh" — very serious four. 😐'},
+      {e:'5️⃣',c:'五',r:'Wǔ',en:'Five',hi:'पाँच',f:'"Woo!" — five is exciting! Jazz hands! 🙌'},
+      {e:'6️⃣',c:'六',r:'Liù',en:'Six',hi:'छह',f:'"Lee-oh" — lion saying six! ROAR... liù! 🦁'},
+      {e:'7️⃣',c:'七',r:'Qī',en:'Seven',hi:'सात',f:'"Chee" — like cheese without the -se! 🧀'},
+      {e:'8️⃣',c:'八',r:'Bā',en:'Eight',hi:'आठ',f:'"Baa" like a sheep! Eight sheep — baa baa! 🐑'},
+      {e:'9️⃣',c:'九',r:'Jiǔ',en:'Nine',hi:'नौ',f:'"Joe" — your uncle Joe who says nine things! 👴'},
+      {e:'🔟',c:'十',r:'Shí',en:'Ten',hi:'दस',f:'"Shir" — shivering from the cold of TEN! 🥶'},
+    ],
+    food:[
+      {e:'🍚',c:'米饭',r:'Mǐfàn',en:'Rice',hi:'चावल',f:'"Me-fun" — rice IS fun! Mi fan = my fun! 🎉'},
+      {e:'🍜',c:'面条',r:'Miàntiáo',en:'Noodles',hi:'नूडल्स',f:'"Myen-tyow" — slurp loudly, that\'s the Chinese way! SLURRP 😋'},
+      {e:'💧',c:'水',r:'Shuǐ',en:'Water',hi:'पानी',f:'"Shway" — water saying "shway" when it splashes! 💦'},
+      {e:'🍎',c:'苹果',r:'Píngguǒ',en:'Apple',hi:'सेब',f:'"Ping-gwoh" — PING! Apple fell on Newton! 🍎'},
+      {e:'🍌',c:'香蕉',r:'Xiāngjiāo',en:'Banana',hi:'केला',f:'"Shyang-jyow" — banana doing kung fu! Hiyah! 🍌✊'},
+      {e:'🥛',c:'牛奶',r:'Niúnǎi',en:'Milk',hi:'दूध',f:'"New-nye" — new night drink! Warm milk before bed 🌙'},
+      {e:'🫖',c:'茶',r:'Chá',en:'Tea',hi:'चाय',f:'"Cha" — same as Hindi chai! Tea unites the world! ☕🌍'},
+    ],
+    family:[
+      {e:'👨',c:'爸爸',r:'Bàba',en:'Father',hi:'पापा',f:'"Baba" — exactly like Hindi! Papa is universal! 👨❤️'},
+      {e:'👩',c:'妈妈',r:'Māma',en:'Mother',hi:'मम्मी',f:'"Mama" — same worldwide! Moms are superheroes! 🦸‍♀️'},
+      {e:'👦',c:'儿子',r:'Érzi',en:'Son',hi:'बेटा',f:'"Err-zuh" — er... which son? 😄'},
+      {e:'👴',c:'爷爷',r:'Yéye',en:'Grandfather',hi:'दादा',f:'"Yeh-yeh" — grandads say "yeah yeah" to everything! 😄'},
+      {e:'👵',c:'奶奶',r:'Nǎinai',en:'Grandmother',hi:'दादी',f:'"Nai-nai" — grandma always has snacks! 🍪'},
+      {e:'👫',c:'朋友',r:'Péngyǒu',en:'Friend',hi:'दोस्त',f:'"Pung-yo" — say it to your best pung-yo! 🤝'},
+    ],
+    colors:[
+      {e:'🔴',c:'红色',r:'Hóngsè',en:'Red',hi:'लाल',f:'"Hoong-suh" — ghost saying "hoong!" at red light! 👻'},
+      {e:'🔵',c:'蓝色',r:'Lánsè',en:'Blue',hi:'नीला',f:'"Lahn-suh" — blue ocean waves! 🌊'},
+      {e:'🟡',c:'黄色',r:'Huángsè',en:'Yellow',hi:'पीला',f:'"Hwang-suh" — yellow huang said hwang! 😂'},
+      {e:'🟢',c:'绿色',r:'Lǜsè',en:'Green',hi:'हरा',f:'"Lyoo-suh" — green lucky clover! 🍀'},
+      {e:'⚪',c:'白色',r:'Báisè',en:'White',hi:'सफेद',f:'"Buy-suh" — white snow, buy-suh it! ❄️'},
+      {e:'⚫',c:'黑色',r:'Hēisè',en:'Black',hi:'काला',f:'"Hay-suh" — dark as night! 🌑'},
+    ],
+    body:[
+      {e:'👁️',c:'眼睛',r:'Yǎnjīng',en:'Eyes',hi:'आँखें',f:'"Yen-jing" — eyes worth a jing of yen! 💰'},
+      {e:'👂',c:'耳朵',r:'Ěrduǒ',en:'Ears',hi:'कान',f:'"Er-dwoh" — ears go "er-dwoh" at weird sounds! 😮'},
+      {e:'👃',c:'鼻子',r:'Bízi',en:'Nose',hi:'नाक',f:'"Bee-zuh" — bees love your nose! Bzzzz! 🐝'},
+      {e:'👄',c:'嘴巴',r:'Zuǐbā',en:'Mouth',hi:'मुँह',f:'"Zway-bah" — mouth goes "zway-bah" eating noodles! 😋'},
+      {e:'✋',c:'手',r:'Shǒu',en:'Hand',hi:'हाथ',f:'"Show" — use your hand to SHOW! Shou = show! 🙌'},
+      {e:'🦶',c:'脚',r:'Jiǎo',en:'Foot',hi:'पैर',f:'"Jyow" — foot says "jyow!" when stubbed! 😖'},
+    ],
+    animals:[
+      {e:'🐱',c:'猫',r:'Māo',en:'Cat',hi:'बिल्ली',f:'"Maow" — cats named themselves in Chinese! Maow meow! 🐱'},
+      {e:'🐶',c:'狗',r:'Gǒu',en:'Dog',hi:'कुत्ता',f:'"Go" — dog says GO! Always on the go! 🐕'},
+      {e:'🐯',c:'老虎',r:'Lǎohǔ',en:'Tiger',hi:'बाघ',f:'"Lao-hoo" — tiger goes "lao-HOO"! Scariest HOO! 🐯'},
+      {e:'🐟',c:'鱼',r:'Yú',en:'Fish',hi:'मछली',f:'"You" — the fish is following YOU! 🐟👀'},
+    ],
+    phrases:[
+      {e:'❤️',c:'我爱你',r:'Wǒ ài nǐ',en:'I love you',hi:'मैं तुमसे प्यार करता हूँ',f:'"Woh eye nee" — stare deep into eyes and say it! 💕'},
+      {e:'🍽️',c:'我饿了',r:'Wǒ è le',en:'I am hungry',hi:'मुझे भूख लगी है',f:'"Woh uh-luh" — tummy says "woh, uh... let me eat!" 😋'},
+      {e:'🚽',c:'厕所在哪里',r:'Cèsuǒ zài nǎlǐ',en:'Where is toilet?',hi:'शौचालय कहाँ है?',f:'Most important travel phrase! Learn this FIRST! 🚽😂'},
+      {e:'💰',c:'多少钱',r:'Duōshǎo qián',en:'How much?',hi:'कितने का है?',f:'For the jewelry businessman! Ask price anywhere in China! 💎'},
+    ],
+  },
+  ja:{
+    greetings:[
+      {e:'👋',c:'こんにちは',r:'Konnichiwa',en:'Hello',hi:'नमस्ते',f:'"Kon-nee-chee-wah" — "Connie? Yeah... wah!" 😄'},
+      {e:'🙏',c:'ありがとう',r:'Arigatou',en:'Thank you',hi:'धन्यवाद',f:'"Ah-ree-gah-toh" — a reeeeally good toe! 🦶😂'},
+      {e:'😊',c:'ごめんなさい',r:'Gomen nasai',en:'Sorry',hi:'माफ करना',f:'"Go-men nah-sigh" — go men, nah I sigh! 😔'},
+      {e:'👍',c:'はい',r:'Hai',en:'Yes',hi:'हाँ',f:'"Hi!" — yes in Japanese is how you greet! Hi = yes! 🙋'},
+      {e:'🌅',c:'おはよう',r:'Ohayou',en:'Good morning',hi:'सुप्रभात',f:'"Oh-hi-yo!" — like Ohio with excitement at 6am! ☀️'},
+      {e:'🌙',c:'おやすみ',r:'Oyasumi',en:'Good night',hi:'शुभ रात्रि',f:'"Oh-yah-soo-mee" — oh yeah sumo me to sleep! 🤼😴'},
+      {e:'🎉',c:'さようなら',r:'Sayounara',en:'Goodbye',hi:'अलविदा',f:'"Sah-yo-nah-rah" — every anime ever! 🎌'},
+      {e:'❓',c:'なに',r:'Nani',en:'What?',hi:'क्या?',f:'"NANI?!" — most famous anime reaction! Your son knows this! 😂'},
+    ],
+    numbers:[
+      {e:'1️⃣',c:'いち',r:'Ichi',en:'One',hi:'एक',f:'"Itchy" — one itch! Don\'t scratch more! 😅'},
+      {e:'2️⃣',c:'に',r:'Ni',en:'Two',hi:'दो',f:'"Knee" — two knees! Bend them to count ni! 🦵🦵'},
+      {e:'3️⃣',c:'さん',r:'San',en:'Three',hi:'तीन',f:'"Sun" — three suns would be very hot! ☀️☀️☀️'},
+      {e:'4️⃣',c:'し',r:'Shi',en:'Four',hi:'चार',f:'"She" — she has four cats! 🐱🐱🐱🐱'},
+      {e:'5️⃣',c:'ご',r:'Go',en:'Five',hi:'पाँच',f:'"Go!" — five is the GO number! Ready set GO! 🏃'},
+      {e:'6️⃣',c:'ろく',r:'Roku',en:'Six',hi:'छह',f:'"Roku" — like the TV remote! Six channels! 📺'},
+      {e:'7️⃣',c:'なな',r:'Nana',en:'Seven',hi:'सात',f:'"Nana" — seven visits to Nana for cookies! 🍪👵'},
+      {e:'8️⃣',c:'はち',r:'Hachi',en:'Eight',hi:'आठ',f:'"Hachi" — the loyal dog! One loyal dog! 🐕'},
+      {e:'9️⃣',c:'きゅう',r:'Kyuu',en:'Nine',hi:'नौ',f:'"Cue" — nine balls waiting their cue! 🎱'},
+      {e:'🔟',c:'じゅう',r:'Juu',en:'Ten',hi:'दस',f:'"Joo" — ten juicy fruits! Joo-icy! 🍇'},
+    ],
+    food:[
+      {e:'🍚',c:'ごはん',r:'Gohan',en:'Rice',hi:'चावल',f:'"Go-han" — Gohan from Dragon Ball! Go Super Saiyan for rice! 🐉'},
+      {e:'🍜',c:'ラーメン',r:'Rāmen',en:'Ramen',hi:'नूडल्स',f:'"Ra-men" — say it like a hungry anime character! RAAAAAMEN! 🍜'},
+      {e:'💧',c:'みず',r:'Mizu',en:'Water',hi:'पानी',f:'"Mee-zoo" — mee-zoo splash splash! 💦'},
+      {e:'🍣',c:'すし',r:'Sushi',en:'Sushi',hi:'सुशी',f:'"Soo-shee" — you already know this! Sushi conquered the world! 🌍'},
+      {e:'🫖',c:'おちゃ',r:'Ocha',en:'Green Tea',hi:'हरी चाय',f:'"Oh-cha" — Oh cha-rm-ing! Very polite drink! 🍵'},
+    ],
+    family:[
+      {e:'👨',c:'おとうさん',r:'Otousan',en:'Father',hi:'पापा',f:'"Oh-toh-san" — Oh! Toh! San! 1 2 3 thanks Dad! 👨'},
+      {e:'👩',c:'おかあさん',r:'Okaasan',en:'Mother',hi:'मम्मी',f:'"Oh-kaa-san" — Mum counted 3 and you came running! 👩'},
+      {e:'👦',c:'むすこ',r:'Musuko',en:'Son',hi:'बेटा',f:'"Moo-soo-ko" — tiny superhero! Musuko-MAN! 🦸'},
+      {e:'👴',c:'おじいさん',r:'Ojiisan',en:'Grandfather',hi:'दादा',f:'"Oh-jee-san" — OG San! Grandfather is the original OG! 😂'},
+      {e:'👵',c:'おばあさん',r:'Obaasan',en:'Grandmother',hi:'दादी',f:'"Oh-baa-san" — she says "oh baa!" at your tricks! 🐑'},
+      {e:'👫',c:'ともだち',r:'Tomodachi',en:'Friend',hi:'दोस्त',f:'"Toh-moh-dah-chee" — tomo = together! 🤝'},
+    ],
+    colors:[
+      {e:'🔴',c:'あか',r:'Aka',en:'Red',hi:'लाल',f:'"Aka" — "aka RED" — English uses it now! aka = also known as red! 🔴'},
+      {e:'🔵',c:'あお',r:'Ao',en:'Blue',hi:'नीला',f:'"Ao" — "Ahhh-oh!" blue ocean! 🌊'},
+      {e:'🟡',c:'きいろ',r:'Kiiro',en:'Yellow',hi:'पीला',f:'"Kee-ee-ro" — a key made of gold! 🔑✨'},
+      {e:'🟢',c:'みどり',r:'Midori',en:'Green',hi:'हरा',f:'"Mee-doh-ree" — like Midori the melon drink! 🍈'},
+      {e:'⚪',c:'しろ',r:'Shiro',en:'White',hi:'सफेद',f:'"She-ro" — Shiro the white dog from Doraemon! 🐕'},
+      {e:'⚫',c:'くろ',r:'Kuro',en:'Black',hi:'काला',f:'"Koo-ro" — Kuro the black cat! 🐈‍⬛'},
+    ],
+    body:[
+      {e:'👁️',c:'め',r:'Me',en:'Eyes',hi:'आँखें',f:'"Me" — look at ME! Eyes = me! 👀'},
+      {e:'👂',c:'みみ',r:'Mimi',en:'Ears',hi:'कान',f:'"Mee-mee" — mimi ears hear mimi music! 🎵'},
+      {e:'👃',c:'はな',r:'Hana',en:'Nose',hi:'नाक',f:'"Hah-nah" — also means flower! Nose smells the hana! 🌸'},
+      {e:'✋',c:'て',r:'Te',en:'Hand',hi:'हाथ',f:'"Teh" — te-te-te! Cool DJ hands! 🖐️🎧'},
+    ],
+    animals:[
+      {e:'🐱',c:'ねこ',r:'Neko',en:'Cat',hi:'बिल्ली',f:'"Neh-ko" — cutest word ever! NEKO!! 🐱💕'},
+      {e:'🐶',c:'いぬ',r:'Inu',en:'Dog',hi:'कुत्ता',f:'"Ee-noo" — every anime has a dog named Inu! 🐕'},
+      {e:'🐻',c:'くま',r:'Kuma',en:'Bear',hi:'भालू',f:'"Koo-mah" — Kumamon! Famous Japanese bear mascot! 🐻'},
+      {e:'🐉',c:'りゅう',r:'Ryuu',en:'Dragon',hi:'अजगर',f:'"Ree-yoo" — every anime has one! RYUUU! 🔥🐉'},
+    ],
+    phrases:[
+      {e:'❤️',c:'愛してる',r:'Aishiteru',en:'I love you',hi:'मैं तुमसे प्यार करता हूँ',f:'"Eye-shee-teh-roo" — every anime ever! Say dramatically! 💕'},
+      {e:'😎',c:'すごい',r:'Sugoi',en:'Amazing!',hi:'अरे वाह!',f:'"Soo-goy" — SUGOI! Best anime word! Scream when amazed! ⭐'},
+      {e:'🌸',c:'きれい',r:'Kirei',en:'Beautiful',hi:'सुंदर',f:'"Kee-ray" — tell Shraddha she\'s kirei! She\'ll love it! 💐'},
+      {e:'🚽',c:'トイレはどこ',r:'Toire wa doko',en:'Where is toilet?',hi:'शौचालय कहाँ है?',f:'Japan gave us best toilets AND the word! 🚽🇯🇵'},
+    ],
+  },
+  ko:{
+    greetings:[
+      {e:'👋',c:'안녕하세요',r:'Annyeonghaseyo',en:'Hello',hi:'नमस्ते',f:'"Ahn-nyong-ha-say-yo" — K-drama style hello! 🎭'},
+      {e:'🙏',c:'감사합니다',r:'Gamsahamnida',en:'Thank you',hi:'धन्यवाद',f:'"Gam-sa-ham-nee-da" — sounds like a magic spell! ✨'},
+      {e:'👍',c:'네',r:'Ne',en:'Yes',hi:'हाँ',f:'"Neh" — yes! Simple and satisfying! ✅'},
+      {e:'🌅',c:'좋은 아침',r:'Joeun achim',en:'Good morning',hi:'सुप्रभात',f:'"Joe-un ah-chim" — Joe\'s uncle achim says good morning! ☀️'},
+      {e:'🌙',c:'잘 자요',r:'Jal jayo',en:'Good night',hi:'शुभ रात्रि',f:'"Jal ja-yo" — jelly jar dreams! Sweet night! 🍯😴'},
+      {e:'🎉',c:'안녕히 가세요',r:'Annyeonghi gaseyo',en:'Goodbye',hi:'अलविदा',f:'Fancy K-drama goodbye! Always dramatic! 🎬'},
+    ],
+    numbers:[
+      {e:'1️⃣',c:'일',r:'Il',en:'One',hi:'एक',f:'"Ill" — one sick feeling! Il-l! 😂'},
+      {e:'2️⃣',c:'이',r:'I',en:'Two',hi:'दो',f:'"Ee" — two mice! Eeee! 😱'},
+      {e:'3️⃣',c:'삼',r:'Sam',en:'Three',hi:'तीन',f:'"Sam" — three friends named Sam! 👫👦'},
+      {e:'4️⃣',c:'사',r:'Sa',en:'Four',hi:'चार',f:'"Sa" — same as Sanskrit! Ancient connection! 🌟'},
+      {e:'5️⃣',c:'오',r:'O',en:'Five',hi:'पाँच',f:'"Oh!" — five surprises! Oh! Oh! Oh! Oh! Oh! 😮'},
+      {e:'6️⃣',c:'육',r:'Yuk',en:'Six',hi:'छह',f:'"Yuk" — six yucky vegetables! 🥦 Yuk!'},
+      {e:'7️⃣',c:'칠',r:'Chil',en:'Seven',hi:'सात',f:'"Cheel" — chill! Seven is chill! 😎'},
+      {e:'8️⃣',c:'팔',r:'Pal',en:'Eight',hi:'आठ',f:'"Pal" — eight good pals! 👫'},
+      {e:'9️⃣',c:'구',r:'Gu',en:'Nine',hi:'नौ',f:'"Goo" — nine sticky goos! 🐌'},
+      {e:'🔟',c:'십',r:'Sip',en:'Ten',hi:'दस',f:'"Sip" — sip to celebrate ten! 🧃'},
+    ],
+    food:[
+      {e:'🍚',c:'밥',r:'Bap',en:'Rice',hi:'चावल',f:'"Bap" — bap! Rice hits the bowl! 🍚'},
+      {e:'🌶️',c:'김치',r:'Kimchi',en:'Kimchi',hi:'किमची',f:'"Kim-chee" — spiciest dish! Gujaratis understand! 🌶️🔥'},
+      {e:'💧',c:'물',r:'Mul',en:'Water',hi:'पानी',f:'"Mool" — mool mool splash! 💧'},
+      {e:'🍗',c:'치킨',r:'Chikin',en:'Chicken',hi:'चिकन',f:'"Chi-kin" — Korean fried chicken = life goal! 🍗✨'},
+      {e:'🍵',c:'차',r:'Cha',en:'Tea',hi:'चाय',f:'"Cha" — same as Hindi chai! India + Korea united! 🇮🇳❤️🇰🇷'},
+    ],
+    family:[
+      {e:'👨',c:'아빠',r:'Appa',en:'Father',hi:'पापा',f:'"Appa" — Avatar The Last Airbender! Flying bison papa! 🦬'},
+      {e:'👩',c:'엄마',r:'Eomma',en:'Mother',hi:'मम्मी',f:'"Omma" — Korean kids calling mom across the house! 📢'},
+      {e:'👦',c:'아들',r:'Adeul',en:'Son',hi:'बेटा',f:'"Ah-deul" — ah, my deul-ightful son! ❤️'},
+    ],
+    phrases:[
+      {e:'😎',c:'대박',r:'Daebak',en:'Awesome!',hi:'जबरदस्त!',f:'"Day-bak" — DAEBAK! Most satisfying K-drama word! 🎉'},
+      {e:'❤️',c:'사랑해',r:'Saranghae',en:'I love you',hi:'मैं तुमसे प्यार करता हूँ',f:'"Sa-rang-hay" — every K-drama confession! 💕'},
+      {e:'💰',c:'얼마예요',r:'Eolmayeyo',en:'How much?',hi:'कितने का है?',f:'"Ol-ma-yay-yo" — perfect for Seoul shopping! 💎'},
+    ],
+  },
+  fr:{
+    greetings:[
+      {e:'👋',c:'Bonjour',r:'Bon-zhoor',en:'Hello',hi:'नमस्ते',f:'"Bon-zhoor" — Bon=good jour=day! Very fancy! 🥐'},
+      {e:'🙏',c:'Merci',r:'Mehr-see',en:'Thank you',hi:'धन्यवाद',f:'"Mehr-see" — more-see! More kindness please! 😄'},
+      {e:'🌙',c:'Bonne nuit',r:'Bon nwee',en:'Good night',hi:'शुभ रात्रि',f:'"Bon nwee" — say it with a kiss on each cheek! 💋'},
+      {e:'🎉',c:'Au revoir',r:'Oh ruh-vwar',en:'Goodbye',hi:'अलविदा',f:'"Oh ruh-vwar" — very dramatic French goodbye! 🎭'},
+    ],
+    numbers:[
+      {e:'1️⃣',c:'Un',r:'Uhn',en:'One',hi:'एक',f:'"Uhn" — one grunt! 😄'},
+      {e:'2️⃣',c:'Deux',r:'Duh',en:'Two',hi:'दो',f:'"Duh" — two obvious things! Duh! 🤦'},
+      {e:'3️⃣',c:'Trois',r:'Twah',en:'Three',hi:'तीन',f:'"Twah-twah-twah!" three little twah sounds! 🎵'},
+      {e:'4️⃣',c:'Quatre',r:'Kah-truh',en:'Four',hi:'चार',f:'"Kah-truh" — cat-ruh! Four cats! 🐱🐱🐱🐱'},
+      {e:'5️⃣',c:'Cinq',r:'Sank',en:'Five',hi:'पाँच',f:'"Sank" — five ships sank! ⚓😂'},
+      {e:'6️⃣',c:'Six',r:'Sees',en:'Six',hi:'छह',f:'"Sees" — six eyeballs looking at you! 👀👀👀'},
+      {e:'7️⃣',c:'Sept',r:'Set',en:'Seven',hi:'सात',f:'"Set" — seven pieces set on the table! 🍽️'},
+      {e:'8️⃣',c:'Huit',r:'Weet',en:'Eight',hi:'आठ',f:'"Weet" — eight bird tweets! 🐦'},
+      {e:'9️⃣',c:'Neuf',r:'Nuhf',en:'Nine',hi:'नौ',f:'"Nuhf" — nine is enough! Nuhf! 😤'},
+      {e:'🔟',c:'Dix',r:'Dees',en:'Ten',hi:'दस',f:'"Dees" — ten disco lights! 🪩'},
+    ],
+    food:[
+      {e:'🥐',c:'Croissant',r:'Krwah-sahn',en:'Croissant',hi:'क्रोइसां',f:'"Krwah-sahn" — world\'s most elegant breakfast! 🥐✨'},
+      {e:'🧀',c:'Fromage',r:'Froh-mazh',en:'Cheese',hi:'पनीर',f:'"Froh-mazh" — 400+ French cheeses! Say it every 5 mins! 🧀'},
+      {e:'💧',c:'Eau',r:'Oh',en:'Water',hi:'पानी',f:'"Oh" — water is just "oh!" in French! 💧'},
+      {e:'🍫',c:'Chocolat',r:'Sho-ko-lah',en:'Chocolate',hi:'चॉकलेट',f:'"Sho-ko-lah" — sounds even more delicious! 🍫😍'},
+    ],
+    phrases:[
+      {e:'❤️',c:'Je t\'aime',r:'Zhuh tem',en:'I love you',hi:'मैं तुमसे प्यार करता हूँ',f:'Say to Shraddha in French! Most romantic! 💕🌹'},
+      {e:'😎',c:'C\'est la vie',r:'Say la vee',en:'That\'s life',hi:'यही जिंदगी है',f:'"Say la vee" — when anything goes wrong! Very French! 🤷'},
+      {e:'💰',c:'Combien',r:'Kom-byahn',en:'How much?',hi:'कितने का है?',f:'Paris jewelry shopping! 💍✨'},
+    ],
+  },
+  es:{
+    greetings:[
+      {e:'👋',c:'Hola',r:'Oh-lah',en:'Hello',hi:'नमस्ते',f:'"Oh-lah" — even babies say hola! Most fun hello! 🎉'},
+      {e:'🙏',c:'Gracias',r:'Grah-see-ahs',en:'Thank you',hi:'धन्यवाद',f:'"Gra-see-us" — very gracious! Muy gracious! 😄'},
+      {e:'🌅',c:'Buenos días',r:'Bway-nos dee-ahs',en:'Good morning',hi:'सुप्रभात',f:'"Bway-nos dee-ahs" — good DAYS (plural)! ☀️'},
+      {e:'🎉',c:'Adiós',r:'Ah-dee-os',en:'Goodbye',hi:'अलविदा',f:'"Ah-dee-os" — adios amigo! Cowboy style! 🤠'},
+    ],
+    numbers:[
+      {e:'1️⃣',c:'Uno',r:'Oo-no',en:'One',hi:'एक',f:'"Uno!" — like the card game! Learn Spanish playing Uno! 🃏'},
+      {e:'2️⃣',c:'Dos',r:'Dohs',en:'Two',hi:'दो',f:'"Dos" — same as Hindi doh! Universal! 🌍'},
+      {e:'3️⃣',c:'Tres',r:'Trays',en:'Three',hi:'तीन',f:'"Trays" — three trays of food! 🍽️🍽️🍽️'},
+      {e:'4️⃣',c:'Cuatro',r:'Kwah-tro',en:'Four',hi:'चार',f:'"Kwah-tro" — four-wheel car! Cuatro wheels! 🚗'},
+      {e:'5️⃣',c:'Cinco',r:'Seen-ko',en:'Five',hi:'पाँच',f:'"Seen-ko" — Cinco de Mayo party! 🎊'},
+      {e:'6️⃣',c:'Seis',r:'Says',en:'Six',hi:'छह',f:'"Says" — six things she says! 😄'},
+      {e:'7️⃣',c:'Siete',r:'See-ay-tay',en:'Seven',hi:'सात',f:'"See-ay-tay" — sippin seven teas! 🍵'},
+      {e:'8️⃣',c:'Ocho',r:'Oh-cho',en:'Eight',hi:'आठ',f:'"Oh-cho" — oh cho-colate! 🍫'},
+      {e:'9️⃣',c:'Nueve',r:'Nway-vay',en:'Nine',hi:'नौ',f:'"Nway-vay" — nine waves! 🌊'},
+      {e:'🔟',c:'Diez',r:'Dee-es',en:'Ten',hi:'दस',f:'"Dee-es" — ten DJs! 🎧'},
+    ],
+    food:[
+      {e:'🌮',c:'Taco',r:'Tah-ko',en:'Taco',hi:'टाको',f:'You know tacos! World\'s friendliest food! 🌮🌍'},
+      {e:'💧',c:'Agua',r:'Ah-gwah',en:'Water',hi:'पानी',f:'"Ah-gwah" — throat crying for water! 💦'},
+      {e:'🍫',c:'Chocolate',r:'Cho-ko-lah-teh',en:'Chocolate',hi:'चॉकलेट',f:'Spanish gave the world CHOCOLATE! Heroes! 🍫🦸'},
+      {e:'🌶️',c:'Picante',r:'Pee-kahn-teh',en:'Spicy',hi:'मसालेदार',f:'PICANTE! Like Gujarat! Spice lovers unite! 🌶️🔥'},
+    ],
+    phrases:[
+      {e:'❤️',c:'Te amo',r:'Teh ah-mo',en:'I love you',hi:'मैं तुमसे प्यार करता हूँ',f:'Say to Shraddha! Three syllables = triple love! ❤️❤️❤️'},
+      {e:'😎',c:'Perfecto',r:'Per-fek-to',en:'Perfect!',hi:'परफेक्ट!',f:'When your jewelry design is done right! PERFECTO! 💎'},
+      {e:'💰',c:'Cuánto cuesta',r:'Kwahn-to kwes-ta',en:'How much?',hi:'कितने का है?',f:'Shopping in Spain or South America! 💰'},
+    ],
+  },
+  ar:{
+    greetings:[
+      {e:'👋',c:'مرحبا',r:'Marhaba',en:'Hello',hi:'नमस्ते',f:'"Mar-ha-ba" — mar like marble, ha-ba like happy baby! 😄'},
+      {e:'🙏',c:'شكرا',r:'Shukran',en:'Thank you',hi:'धन्यवाद',f:'"Shoo-kran" — your shoe is grateful! Shukran shoe! 👟😂'},
+      {e:'🌅',c:'صباح الخير',r:'Sabah al-khair',en:'Good morning',hi:'सुप्रभात',f:'"Sah-bah al-khayr" — perfect for Dubai sunsets! ⚓☀️'},
+      {e:'🌙',c:'مساء الخير',r:'Masa al-khair',en:'Good evening',hi:'शुभ संध्या',f:'"Mah-sah al-khayr" — evening in Dubai! 🌅🇦🇪'},
+      {e:'🎉',c:'مع السلامة',r:'Ma\'a as-salama',en:'Goodbye',hi:'अलविदा',f:'"Go with peace!" Most beautiful goodbye! 🕊️'},
+    ],
+    numbers:[
+      {e:'1️⃣',c:'واحد',r:'Waahid',en:'One',hi:'एक',f:'"Wah-hid" — one big wahid! 😮'},
+      {e:'2️⃣',c:'اثنان',r:'Ithnayn',en:'Two',hi:'दो',f:'"Ith-nayn" — two things! Pair them! 👫'},
+      {e:'3️⃣',c:'ثلاثة',r:'Thalatha',en:'Three',hi:'तीन',f:'"Tha-lah-tha" — like a magic spell! ✨'},
+      {e:'4️⃣',c:'أربعة',r:'Arba\'a',en:'Four',hi:'चार',f:'"Ar-bah-ah" — pirate counting! Ar ar ar ar! 🏴‍☠️'},
+      {e:'5️⃣',c:'خمسة',r:'Khamsa',en:'Five',hi:'पाँच',f:'"Kham-sah" — Hand of Fatima! Lucky five! 🖐️'},
+      {e:'6️⃣',c:'ستة',r:'Sitta',en:'Six',hi:'छह',f:'"Sit-tah" — six sitting! Sit! Tah! 🪑'},
+      {e:'7️⃣',c:'سبعة',r:'Sab\'a',en:'Seven',hi:'सात',f:'"Sab-ah" — seven sabzis! 🥗'},
+      {e:'8️⃣',c:'ثمانية',r:'Thamaniya',en:'Eight',hi:'आठ',f:'"Tha-mah-nee-yah-velous!" 😄'},
+      {e:'9️⃣',c:'تسعة',r:'Tis\'a',en:'Nine',hi:'नौ',f:'"Tis-ah" — nine tissues! 😭'},
+      {e:'🔟',c:'عشرة',r:'Ashara',en:'Ten',hi:'दस',f:'"Ash-ah-rah" — sounds like Dashara festival! 🎊'},
+    ],
+    food:[
+      {e:'🫓',c:'خبز',r:'Khubz',en:'Bread/Roti',hi:'रोटी',f:'"Khoobz" — roti of the Middle East! Bread unites us! 🍞❤️'},
+      {e:'💧',c:'ماء',r:'Maa',en:'Water',hi:'पानी',f:'"Maa" — water is calling your mother! Water = life = maa! 💧❤️'},
+      {e:'☕',c:'قهوة',r:'Qahwa',en:'Coffee',hi:'कॉफ़ी',f:'Arabic gave the world COFFEE! Qahwa = coffee! ☕🌍'},
+      {e:'🥙',c:'شاورما',r:'Shawarma',en:'Shawarma',hi:'शावरमा',f:'Even Avengers eat shawarma after saving the world! 🦸‍♂️'},
+    ],
+    phrases:[
+      {e:'🙌',c:'ما شاء الله',r:'Masha Allah',en:'God willed / Amazing!',hi:'क्या बात है!',f:'You know this from Bollywood! Say for everything amazing! ✨'},
+      {e:'😎',c:'يلا',r:'Yalla',en:'Let\'s go!',hi:'चलो!',f:'"Yah-lah" — YALLA! You\'ve heard this in Dubai! 🚀'},
+      {e:'💰',c:'بكم هذا',r:'Bikam hatha',en:'How much?',hi:'यह कितने का है?',f:'MOST IMPORTANT for Dubai jewelry business! 💎🇦🇪'},
+      {e:'❤️',c:'أحبك',r:'Uhibbuk',en:'I love you',hi:'मैं तुमसे प्यार करता हूँ',f:'"Oo-hib-book" — love as deep as a library! 📚❤️'},
+    ],
+  },
+};
+
+const JOKES={
+  papa:['You sell diamonds 💎 — now collect language gems too!','12 years jewelry trade = you can sell anything, even words! 😄','"How much?" in 6 languages = superpower for business! 💰','Learn Arabic for Dubai, Chinese for sourcing — smart move! 🇦🇪','Your son thinks you\'re the funniest teacher (even if you\'re not)! 👨‍👦'],
+  mummy:['Kindergarten teacher = world\'s best language learner! 🌟','You teach kids all day — languages are child\'s play for you! 🎓','Say Je t\'aime to Akash in French for bonus points! 💕','Your students will be amazed you speak 6 languages! 😮','Teacher mode: ON! Class, repeat after me! 👩‍🏫'],
+  kiddo:['No boring stuff — only fun here! 🎮','You watch Doraemon? You already know some Japanese! 📺','Secret mission: Teach Papa a word he doesn\'t know! 😈','Say "NANI?!" dramatically like anime! 🎌','You\'re smarter than Papa — don\'t tell him! 🤫'],
+};
+
+// ══════════════════════ STATE ══════════════════════
+let S={profile:'papa',xp:+localStorage.getItem('lf_xp')||0,lang:'zh',cat:'greetings',qmode:'all',qpool:[],qi:0,qs:0,qa:false,flang:'zh'};
+
+// ══════════════════════ SOUND — BULLETPROOF ══════════════════════
+let _unlocked=false;
+function _unlock(){
+  if(_unlocked||!window.speechSynthesis)return;
+  // Fire silent utterance to unlock iOS audio
+  const u=new SpeechSynthesisUtterance('');
+  u.volume=0;u.rate=10;
+  window.speechSynthesis.speak(u);
+  _unlocked=true;
+}
+// Pre-load voices
+function _getVoices(){
+  return new Promise(res=>{
+    const v=speechSynthesis.getVoices();
+    if(v.length){res(v);return;}
+    speechSynthesis.onvoiceschanged=()=>res(speechSynthesis.getVoices());
+    setTimeout(()=>res(speechSynthesis.getVoices()),2000);
+  });
+}
+if(window.speechSynthesis) _getVoices();
+
+function playWord(text, langKey){
+  if(!window.speechSynthesis){
+    alert('आपका browser sound support नहीं करता। Chrome use करें।');
+    return;
+  }
+  _unlock();
+  speechSynthesis.cancel();
+  const go=()=>{
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang=LANGS[langKey].voice;
+    u.rate=0.78;u.pitch=1;u.volume=1;
+    _getVoices().then(voices=>{
+      const match=voices.find(v=>v.lang.startsWith(LANGS[langKey].voice.split('-')[0]));
+      if(match)u.voice=match;
+    });
+    speechSynthesis.speak(u);
+  };
+  go();
+}
+
+// ══════════════════════ XP ══════════════════════
+function xp(n){
+  S.xp+=n;
+  localStorage.setItem('lf_xp',S.xp);
+  document.getElementById('xpn').textContent=S.xp;
+  const t=document.getElementById('toast');
+  t.textContent='+'+n+' XP! 🌟';
+  t.className='show';
+  setTimeout(()=>t.className='',1800);
+}
+
+// ══════════════════════ PROFILE ══════════════════════
+const PROF={
+  papa:{av:'👨',name:'Akash',greet:'Welcome back, Akash! 👋',sub:'Ready to learn today?',bg:'#FF6B35'},
+  mummy:{av:'👩',name:'Shraddha',greet:'Hello, Shraddha! 🌸',sub:'Teacher mode activated!',bg:'#C62A88'},
+  kiddo:{av:'🧒',name:'Kiddo',greet:'Hey superstar! 🦸',sub:'Let\'s have fun!',bg:'#00C9A7'},
+};
+
+function go(p){
+  S.profile=p;
+  const pr=PROF[p];
+  document.getElementById('splash').style.display='none';
+  document.getElementById('hdr').style.display='flex';
+  document.getElementById('main').style.display='block';
+  document.getElementById('bnav').style.display='flex';
+  const ap=document.getElementById('avpill');
+  ap.style.background=pr.bg+'33';
+  ap.textContent=pr.av+' '+pr.name;
+  document.getElementById('gav').textContent=pr.av;
+  document.getElementById('greet').textContent=pr.greet;
+  document.getElementById('gsub').textContent=pr.sub;
+  document.getElementById('xpn').textContent=S.xp;
+  buildHome();
+  buildLearn();
+  buildQuiz();
+  buildPhrases();
+  buildFunny();
+}
+
+// ══════════════════════ HOME ══════════════════════
+function buildHome(){
+  // Lang scroll
+  const ls=document.getElementById('lscroll');
+  ls.innerHTML='';
+  const grads={zh:'linear-gradient(135deg,#FF6B35,#FFD700)',ja:'linear-gradient(135deg,#C62A88,#FF85A1)',ko:'linear-gradient(135deg,#0066CC,#00C9A7)',fr:'linear-gradient(135deg,#0055A4,#EF4135)',es:'linear-gradient(135deg,#AA151B,#F1BF00)',ar:'linear-gradient(135deg,#007A3D,#FFD700)'};
+  Object.keys(LANGS).forEach(k=>{
+    const l=LANGS[k];
+    const d=document.createElement('div');
+    d.className='lhcard';
+    d.style.background=grads[k];
+    d.innerHTML=`<span class="lf">${l.flag}</span><div class="ln">${l.name}</div><div class="lp">${Object.values(D[k]).flat().length} words</div><div class="lbadge">FREE</div>`;
+    d.onclick=()=>{S.lang=k;S.cat='greetings';nav('sLearn');};
+    ls.appendChild(d);
+  });
+  // Daily word
+  const all=Object.entries(D).flatMap(([lang,cats])=>Object.values(cats).flat().map(w=>({...w,lang})));
+  const w=all[new Date().getDate()%all.length];
+  const l=LANGS[w.lang];
+  const dc=document.getElementById('dcard');
+  dc.innerHTML=`<div class="dt">⭐ WORD OF THE DAY — ${l.flag} ${l.name}</div><div class="dw" style="font-family:'${l.font}',sans-serif;color:${l.color}">${w.c}</div><div class="dr">${w.r}</div><div class="de">${w.en}</div><div class="dh">${w.hi}</div><button style="margin-top:10px;padding:8px 18px;border-radius:50px;background:${l.color};color:#fff;border:none;font-family:Nunito,sans-serif;font-weight:800;font-size:.82rem;cursor:pointer" id="dwsnd">🔊 Listen</button>`;
+  document.getElementById('dwsnd').onclick=()=>{playWord(w.c,w.lang);xp(5);};
+  // Joke
+  const jokes=JOKES[S.profile];
+  document.getElementById('joke').textContent='😄 '+jokes[Math.floor(Math.random()*jokes.length)];
+}
+
+// ══════════════════════ LEARN ══════════════════════
+function buildLearn(){
+  buildLangTabs();
+  buildCats();
+  buildCards();
+}
+
+function buildLangTabs(){
+  const el=document.getElementById('ltabs');
+  el.innerHTML='';
+  Object.keys(LANGS).forEach(k=>{
+    const l=LANGS[k];
+    const b=document.createElement('button');
+    b.className='ltab'+(k===S.lang?' on':'');
+    if(k===S.lang){b.style.background=l.color;b.style.borderColor=l.color;}
+    b.textContent=l.flag+' '+l.name;
+    b.onclick=()=>{S.lang=k;S.cat='greetings';buildLangTabs();buildCats();buildCards();};
+    el.appendChild(b);
+  });
+}
+
+function buildCats(){
+  const el=document.getElementById('catsrow');
+  el.innerHTML='';
+  Object.keys(D[S.lang]).forEach(c=>{
+    const b=document.createElement('button');
+    b.className='cpill'+(c===S.cat?' on':'');
+    b.textContent=CAT[c]||c;
+    b.onclick=()=>{S.cat=c;buildCats();buildCards();};
+    el.appendChild(b);
+  });
+}
+
+function buildCards(){
+  const el=document.getElementById('wgrid');
+  el.innerHTML='';
+  const words=D[S.lang][S.cat]||[];
+  const l=LANGS[S.lang];
+  const lk=S.lang;
+  words.forEach(w=>{
+    const card=document.createElement('div');
+    card.className='wcard';
+    card.style.borderTop='4px solid '+l.color;
+    // Build inner HTML
+    let html=`<span class="we">${w.e}</span><div class="wc" style="font-family:'${l.font}',sans-serif;color:${l.color}">${w.c}</div><div class="wr">${w.r}</div><div class="wen">${w.en}</div><div class="whi">${w.hi}</div>`;
+    if(w.f) html+=`<div class="ftip">💡 ${w.f}</div>`;
+    html+=`<button class="sndbtn" style="background:${l.color}">🔊 सुनो</button>`;
+    card.innerHTML=html;
+    // Attach click AFTER append — no inline onclick, no string escaping
+    el.appendChild(card);
+    card.querySelector('.sndbtn').addEventListener('click',function(e){
+      e.stopPropagation();
+      playWord(w.c,lk);
+      xp(5);
+    });
+  });
+}
+
+// ══════════════════════ QUIZ ══════════════════════
+function buildQuiz(){
+  const mr=document.getElementById('qmrow');
+  mr.innerHTML='';
+  [['all','🌍 All'],['zh','🇨🇳'],['ja','🇯🇵'],['ko','🇰🇷'],['fr','🇫🇷'],['es','🇪🇸'],['ar','🇦🇪']].forEach(([k,lbl])=>{
+    const b=document.createElement('button');
+    b.className='qmbtn'+(k===S.qmode?' on':'');
+    b.textContent=lbl;
+    b.onclick=()=>{S.qmode=k;document.querySelectorAll('.qmbtn').forEach(x=>x.className='qmbtn');b.className='qmbtn on';startQuiz();};
+    mr.appendChild(b);
+  });
+  startQuiz();
+}
+
+function startQuiz(){
+  S.qi=0;S.qs=0;S.qa=false;
+  document.getElementById('rscr').style.display='none';
+  document.getElementById('qcardwrap').style.display='block';
+  document.getElementById('qnxt').style.display='none';
+  // Build pool
+  const langs=S.qmode==='all'?Object.keys(D):[S.qmode];
+  let pool=langs.flatMap(lang=>Object.values(D[lang]).flat().map(w=>({...w,lang})));
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+  S.qpool=pool.slice(0,10);
+  showQ();
+  updScore();
+}
+
+function showQ(){
+  if(S.qi>=S.qpool.length){endQuiz();return;}
+  const q=S.qpool[S.qi];
+  S.qa=false;
+  const l=LANGS[q.lang];
+  document.getElementById('qe').textContent=q.e;
+  const qch=document.getElementById('qch');
+  qch.textContent=q.c;
+  qch.style.fontFamily=`'${l.font}',sans-serif`;
+  qch.style.color=l.color;
+  document.getElementById('qpr').textContent=l.flag+' '+l.name+' — What does this mean?';
+  document.getElementById('qnxt').style.display='none';
+  const pct=(S.qi/10)*100;
+  document.getElementById('pfill').style.width=pct+'%';
+  document.getElementById('qn').textContent=S.qi+1;
+  // Options
+  const allW=Object.values(D).flatMap(cats=>Object.values(cats).flat());
+  const wrong=allW.filter(w=>w.en!==q.en).sort(()=>Math.random()-.5).slice(0,3);
+  const opts=[q,...wrong].sort(()=>Math.random()-.5);
+  const og=document.getElementById('opts');
+  og.innerHTML='';
+  opts.forEach(o=>{
+    const b=document.createElement('button');
+    b.className='opt';
+    b.innerHTML=`${o.e} ${o.en}<br><small style="color:#999;font-size:.72rem">${o.hi}</small>`;
+    b.onclick=()=>checkQ(b,o.en,q.en);
+    og.appendChild(b);
+  });
+}
+
+function checkQ(btn,chosen,correct){
+  if(S.qa)return;
+  S.qa=true;
+  document.querySelectorAll('.opt').forEach(b=>{
+    const t=b.childNodes[0].textContent.trim().replace(/^.+ /,'');
+    if(b===btn)b.className='opt '+(chosen===correct?'ok':'no');
+    else if(t===correct)b.className='opt ok';
+    b.style.pointerEvents='none';
+  });
+  if(chosen===correct){S.qs++;xp(10);document.getElementById('qnxt').textContent='✅ Next ➜';}
+  else document.getElementById('qnxt').textContent='😅 Next ➜';
+  updScore();
+  document.getElementById('qnxt').style.display='inline-block';
+}
+
+function nextQ(){S.qi++;showQ();}
+
+function updScore(){
+  document.getElementById('qsc').textContent=S.qs;
+  document.getElementById('qstr').textContent=S.qs>=8?'⭐⭐⭐':S.qs>=5?'⭐⭐':'⭐';
+}
+
+function endQuiz(){
+  document.getElementById('pfill').style.width='100%';
+  document.getElementById('qcardwrap').style.display='none';
+  const rs=document.getElementById('rscr');
+  rs.style.display='block';
+  document.getElementById('remoji').textContent=S.qs>=8?'🏆':S.qs>=5?'🎉':'💪';
+  document.getElementById('rtitle').textContent=S.qs>=8?'Excellent! शाबाश!':S.qs>=5?'Good job! बहुत अच्छा!':'Keep going! कोशिश जारी!';
+  document.getElementById('rsub').textContent=`Score: ${S.qs}/10 · Earned ${S.qs*10} XP!`;
+  xp(S.qs*10);
+}
+
+// ══════════════════════ PHRASES ══════════════════════
+function buildPhrases(){
+  const el=document.getElementById('phrasecon');
+  el.innerHTML='';
+  Object.entries(D).forEach(([lang,cats])=>{
+    const l=LANGS[lang];
+    const sec=document.createElement('div');
+    sec.className='psect';
+    sec.innerHTML=`<div class="pllbl">${l.flag} ${l.name}</div>`;
+    const phrases=cats.phrases||cats.greetings||[];
+    phrases.slice(0,6).forEach(w=>{
+      const card=document.createElement('div');
+      card.className='pcard';
+      card.innerHTML=`<div class="pe">${w.e}</div><div class="pd"><div class="pc" style="font-family:'${l.font}',sans-serif;color:${l.color}">${w.c}</div><div class="pr">${w.r}</div><div class="pen">${w.en}</div><div class="phi">${w.hi}</div></div><button class="pspk">🔊</button>`;
+      sec.appendChild(card);
+      const lk=lang;
+      card.querySelector('.pspk').addEventListener('click',function(e){
+        e.stopPropagation();
+        playWord(w.c,lk);
+        xp(3);
+      });
+    });
+    el.appendChild(sec);
+  });
+}
+
+// ══════════════════════ FUNNY ══════════════════════
+function buildFunny(){
+  const lr=document.getElementById('flrow');
+  lr.innerHTML='';
+  Object.keys(LANGS).forEach(k=>{
+    const b=document.createElement('button');
+    b.className='flbtn'+(k===S.flang?' on':'');
+    b.textContent=LANGS[k].flag+' '+LANGS[k].name;
+    b.onclick=()=>{S.flang=k;buildFunny();};
+    lr.appendChild(b);
+  });
+  const el=document.getElementById('fcards');
+  el.innerHTML='';
+  const l=LANGS[S.flang];
+  const lk=S.flang;
+  Object.values(D[S.flang]).flat().filter(w=>w.f).forEach(w=>{
+    const card=document.createElement('div');
+    card.className='fcard';
+    card.innerHTML=`<div class="ft"><div class="fe">${w.e}</div><div class="fd"><div class="fc" style="font-family:'${l.font}',sans-serif;color:${l.color}">${w.c}</div><div class="fr">${w.r}</div><div class="fen">${w.en} · <span style="color:${l.color}">${w.hi}</span></div></div></div><div class="ffunny">😂 ${w.f}</div><button class="fspk" style="background:${l.color}">🔊 सुनो · Hear it!</button>`;
+    el.appendChild(card);
+    card.querySelector('.fspk').addEventListener('click',function(e){
+      e.stopPropagation();
+      playWord(w.c,lk);
+      xp(3);
+    });
+  });
+}
+
+// ══════════════════════ NAV ══════════════════════
+function nav(id){
+  document.querySelectorAll('.scr').forEach(s=>s.className='scr');
+  document.getElementById(id).className='scr on';
+  document.getElementById('main').scrollTop=0;
+  const map={sHome:0,sLearn:1,sQuiz:2,sPhrases:3,sFunny:4};
+  document.querySelectorAll('.ni').forEach((n,i)=>n.className='ni'+(i===map[id]?' on':''));
+  if(id==='sLearn')buildLearn();
+}
+
+function showInstall(){document.getElementById('imodal').className='show';}
+</script>
+</body>
+</html>
